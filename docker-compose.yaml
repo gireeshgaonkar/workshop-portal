@@ -1,0 +1,11 @@
+services:
+  portal:
+    build: .
+    container_name: aws-workshops-portal
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/app
+      - /app/node_modules # Prevents local node_modules from overwriting container node_modules
+    environment:
+      - NODE_ENV=development
